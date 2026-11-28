@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Binance Market Explorer</title>
+  <meta name="description" content="Pantau seluruh pergerakan cryptocurrency Binance Spot dalam satu halaman.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1>Explore Binance Crypto Market</h1>
+      <p>Pantau seluruh pergerakan cryptocurrency Binance Spot dalam satu halaman</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="market" class="container section">
+      <div id="error" class="error" role="alert" hidden>
+        <span id="errorText"></span>
+        <button id="retryBtn" type="button" class="btn btn-primary">Coba lagi</button>
+      </div>
+
+      <h2>Market Overview</h2>
+      <div class="overview">
+        <div class="card"><span class="label">Jumlah coin</span><span class="big" id="ovTotal">…</span></div>
+        <div class="card"><span class="label">Harga naik</span><span class="big up" id="ovUp">…</span></div>
+        <div class="card"><span class="label">Harga turun</span><span class="big down" id="ovDown">…</span></div>
+        <div class="card"><span class="label">Pasangan disaring</span><span class="big" id="ovLoaded">…</span></div>
+      </div>
+
+      <div class="section-head">
+        <h2>All Cryptocurrency Market</h2>
+        <div class="refresh">
+          <span class="muted" id="updated">Memuat data…</span>
+          <button id="refreshBtn" type="button" class="btn btn-primary" disabled>Refresh Market</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input type="search" id="searchInput" placeholder="Cari nama coin atau kode, contoh: Bitcoin, ETH" aria-label="Cari coin" autocomplete="off">
+        <select id="sortSelect" aria-label="Urutkan">
+          <option value="default">Default</option>
+          <option value="name">Nama Coin A–Z</option>
+          <option value="nameDesc">Nama Coin Z–A</option>
+          <option value="priceDesc">Harga Tertinggi</option>
+          <option value="priceAsc">Harga Terendah</option>
+          <option value="gain">Kenaikan Terbesar</option>
+          <option value="loss">Penurunan Terbesar</option>
+          <option value="volume">Volume Terbesar</option>
+        </select>
+      </div>
+      <p class="muted small" id="resultInfo" aria-live="polite"></p>
+
+      <div class="table-wrap">
+        <table>
+          <colgroup>
+            <col class="c-no"><col class="c-name"><col class="c-price"><col class="c-change">
+            <col class="c-pct"><col class="c-high"><col class="c-low"><col class="c-vol">
+          </colgroup>
+          <thead>
+            <tr>
+              <th class="num">#</th>
+              <th>Coin Name</th>
+              <th class="num">Last Price (USDT)</th>
+              <th class="num col-change">24h Change</th>
+              <th class="num">24h Change (%)</th>
+              <th class="num col-hl">24h High</th>
+              <th class="num col-hl">24h Low</th>
+              <th class="num">24h Volume (USDT)</th>
+            </tr>
+          </thead>
+          <tbody id="tbody">
+            <tr><td colspan="8" class="state"><span class="spinner"></span>Memuat data pasar…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">Semua harga dan volume dinyatakan dalam USDT, sehingga bisa dibandingkan langsung antarcoin.</p>
+    </section>
+
+    <section id="about" class="container section">
+      <h2>About</h2>
+      <p class="about">Binance Market Explorer menampilkan harga dan statistik 24 jam seluruh coin Binance Spot yang diperdagangkan terhadap USDT. Data diambil langsung dari Binance Spot Market Data API, yaitu endpoint <code>ticker/price</code>, <code>ticker/24hr</code>, dan <code>exchangeInfo</code>, lalu digabungkan berdasarkan simbol pasangan. Hanya pasangan berstatus TRADING dengan harga valid dan perdagangan 24 jam yang ditampilkan. Website ini hanya untuk informasi.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
